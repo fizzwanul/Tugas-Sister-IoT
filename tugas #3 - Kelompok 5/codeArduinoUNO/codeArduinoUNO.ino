@@ -6,7 +6,7 @@
  *   - Hafizh Ikhwanul Muslim (2411512022)
  *   - Fadlan Avicenna Anwary (2311513022)
  */
-
+//vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 #include <ESP8266WiFi.h>
 #include <PubSubClient.h>
 #include <DHT.h>
@@ -19,18 +19,23 @@ const char* password = "22222222";
 const char* mqtt_server = "broker.emqx.io";
 const char* mqtt_topic_dht = "unand/iot/kelompok5/dht";
 const char* mqtt_topic_led = "unand/iot/kelompok5/led";
+//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 WiFiClient espClient;
 PubSubClient client(espClient);
 
+//vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 #define DHTPIN 4       // Pin D2 (GPIO 4) untuk DATA sensor DHT
 #define DHTTYPE DHT22  // Ganti ke DHT11 jika memakai DHT11
 #define LED_PIN 14     // Pin D5 (GPIO 14) untuk 1 LED luar (lewat resistor ke GND)
 
+
 DHT dht(DHTPIN, DHTTYPE);
 const float BATAS_SUHU = 30.0;
 bool ledNyala = false;
+//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+//vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 void setLed(bool nyala) {
   ledNyala = nyala;
   // LED luar dengan anoda ke GPIO (lewat resistor) dan katoda ke GND: HIGH = nyala, LOW = mati
@@ -55,7 +60,9 @@ void callback(char* topic, byte* payload, unsigned int length) {
     }
   }
 }
+//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+//vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 void setup() {
   Serial.begin(115200);
   pinMode(LED_PIN, OUTPUT);
@@ -85,6 +92,7 @@ void reconnect() {
     }
   }
 }
+//^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 void loop() {
   if (!client.connected()) {
